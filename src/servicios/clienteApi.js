@@ -10,6 +10,60 @@
  */
 import { URL_API_BACKEND, CLAVE_TOKEN_SESION, CLAVE_SESION_DATOS } from "../configuracion/entorno.js";
 
+const CACHE_TTL_MS = 15_000;
+const cacheApi = new Map();
+
+const ACCIONES_CACHEABLES = new Set([
+  "hayUsuarios",
+  "misPermisos",
+  "listarUsuarios",
+  "listarRoles",
+  "listarParametros",
+  "listarHistorial",
+  "listarLogs",
+]);
+
+const ACCIONES_MUTANTES = new Set([
+  "crearPrimerAdministrador",
+  "cerrarSesion",
+  "crearUsuario",
+  "editarUsuario",
+  "cambiarEstadoUsuario",
+  "restablecerPassword",
+  "guardarRol",
+  "eliminarRol",
+  "guardarParametro",
+  "eliminarParametro",
+  "registrarHistorial",
+]);
+
+function claveCache(accion, datos, token) {
+  return `${accion}|${token || ""}|${JSON.stringify(datos || {})}`;
+}
+
+function leerCache(accion, datos, token) {
+  if (!ACCIONES_CACHEABLES.has(accion)) return null;
+  const clave = claveCache(accion, datos, token);
+  const entrada = cacheApi.get(clave);
+  if (!entrada) return null;
+  if (Date.now() - entrada.ts > CACHE_TTL_MS) {
+    cacheApi.delete(clave);
+    return null;
+  }
+  return entrada.valor;
+}
+
+function guardarCache(accion, datos, token, valor) {
+  if (!ACCIONES_CACHEABLES.has(accion)) return;
+  const clave = claveCache(accion, datos, token);
+  cacheApi.set(clave, { ts: Date.now(), valor });
+}
+
+function invalidarCacheSiCorresponde(accion) {
+  if (!ACCIONES_MUTANTES.has(accion)) return;
+  cacheApi.clear();
+}
+
 function obtenerToken() {
   return sessionStorage.getItem(CLAVE_TOKEN_SESION);
 }
@@ -27,6 +81,7 @@ export function obtenerSesionActual() {
 export function limpiarSesion() {
   sessionStorage.removeItem(CLAVE_TOKEN_SESION);
   sessionStorage.removeItem(CLAVE_SESION_DATOS);
+  cacheApi.clear();
 }
 
 /**
@@ -41,6 +96,10 @@ export async function llamarApi(accion, datos) {
     );
   }
 
+  const token = obtenerToken();
+  const cacheado = leerCache(accion, datos, token);
+  if (cacheado !== null) return cacheado;
+
   let respuesta;
   try {
     respuesta = await fetch(URL_API_BACKEND, {
@@ -48,7 +107,7 @@ export async function llamarApi(accion, datos) {
       // "text/plain" evita que el navegador dispare una petición CORS
       // "preflight" (OPTIONS), que Apps Script Web Apps no maneja bien.
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ accion, datos, token: obtenerToken() }),
+      body: JSON.stringify({ accion, datos, token }),
     });
   } catch (errorDeRed) {
     throw new Error("No se pudo conectar con el servidor. Revisa tu conexión a internet.");
@@ -68,6 +127,9 @@ export async function llamarApi(accion, datos) {
     }
     throw new Error(cuerpo.error || "Error desconocido.");
   }
+
+  guardarCache(accion, datos, token, cuerpo.datos);
+  invalidarCacheSiCorresponde(accion);
 
   return cuerpo.datos;
 }
