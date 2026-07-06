@@ -16,9 +16,6 @@ const ITEMS_NAV = [
   { ruta: "/admin/usuarios", etiqueta: "Usuarios", icono: "usuarios", recurso: "usuarios" },
   { ruta: "/admin/roles", etiqueta: "Roles y Permisos", icono: "escudo", recurso: "roles" },
   { ruta: "/admin/parametros", etiqueta: "Parámetros", icono: "reglas", recurso: "parametros" },
-  { ruta: "/admin/configuracion", etiqueta: "Configuración General", icono: "ajustes", recurso: "configuracionGeneral" },
-  { ruta: "/admin/historial", etiqueta: "Historial", icono: "historial", recurso: "historial" },
-  { ruta: "/admin/logs", etiqueta: "Logs", icono: "alerta", recurso: "logs" },
 ];
 
 export async function renderizarBarraLateral(contenedor) {

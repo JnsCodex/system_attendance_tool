@@ -9,9 +9,6 @@ import { paginaProcesoCalculoHoras } from "./paginas/paginaProcesoCalculoHoras.j
 import { paginaAdminUsuarios } from "./paginas/paginaAdminUsuarios.js";
 import { paginaAdminRoles } from "./paginas/paginaAdminRoles.js";
 import { paginaAdminParametros } from "./paginas/paginaAdminParametros.js";
-import { paginaAdminConfiguracion } from "./paginas/paginaAdminConfiguracion.js";
-import { paginaAdminHistorial } from "./paginas/paginaAdminHistorial.js";
-import { paginaAdminLogs } from "./paginas/paginaAdminLogs.js";
 
 const raiz = document.getElementById("app");
 
@@ -32,9 +29,6 @@ registrarRuta("/proceso-calculo-horas", conCascaron(paginaProcesoCalculoHoras), 
 registrarRuta("/admin/usuarios", conCascaron(paginaAdminUsuarios), { recurso: "usuarios", accion: "ver" });
 registrarRuta("/admin/roles", conCascaron(paginaAdminRoles), { recurso: "roles", accion: "ver" });
 registrarRuta("/admin/parametros", conCascaron(paginaAdminParametros), { recurso: "parametros", accion: "ver" });
-registrarRuta("/admin/configuracion", conCascaron(paginaAdminConfiguracion), { recurso: "configuracionGeneral", accion: "ver" });
-registrarRuta("/admin/historial", conCascaron(paginaAdminHistorial), { recurso: "historial", accion: "ver" });
-registrarRuta("/admin/logs", conCascaron(paginaAdminLogs), { recurso: "logs", accion: "ver" });
 
 registrarRuta("/no-encontrado", (contenedor) => {
   contenedor.innerHTML = `<div class="flex min-h-screen items-center justify-center text-tinta-500">Página no encontrada.</div>`;
