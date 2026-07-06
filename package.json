@@ -1,0 +1,22 @@
+{
+  "name": "asistencia-rrhh",
+  "version": "1.0.0",
+  "description": "Herramienta interna de cálculo de asistencia y horas laboradas",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "pruebas": "node --test \"pruebas/**/*.test.js\""
+  },
+  "devDependencies": {
+    "vite": "^5.4.0",
+    "tailwindcss": "^3.4.0",
+    "autoprefixer": "^10.4.0",
+    "postcss": "^8.4.0"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "lucide": "^0.400.0",
+    "chart.js": "^4.4.0"
+  }
+}
