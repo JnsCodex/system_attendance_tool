@@ -19,8 +19,6 @@ const ACCIONES_CACHEABLES = new Set([
   "listarUsuarios",
   "listarRoles",
   "listarParametros",
-  "listarHistorial",
-  "listarLogs",
 ]);
 
 const ACCIONES_MUTANTES = new Set([
@@ -34,7 +32,6 @@ const ACCIONES_MUTANTES = new Set([
   "eliminarRol",
   "guardarParametro",
   "eliminarParametro",
-  "registrarHistorial",
 ]);
 
 function claveCache(accion, datos, token) {

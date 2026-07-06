@@ -20,8 +20,7 @@
 const PREFIJO_ROL = "rol:";
 
 const RECURSOS_DEL_SISTEMA = [
-  "usuarios", "roles", "parametros", "configuracionGeneral",
-  "historial", "logs", "procesoCalculoHoras",
+  "usuarios", "roles", "parametros", "procesoCalculoHoras",
 ];
 
 const Roles = {
@@ -61,7 +60,6 @@ const Roles = {
       });
     }
 
-    Historial.registrar(quienEjecuta, "Roles", "Guardar rol", datos.nombreRol);
     return { guardado: true };
   },
 
@@ -75,7 +73,6 @@ const Roles = {
     if (!fila) throw new Error("El rol no existe.");
 
     eliminarFila(NOMBRES_HOJAS.PARAMETROS, fila._fila);
-    Historial.registrar(quienEjecuta, "Roles", "Eliminar rol", nombreRol);
     return { eliminado: true };
   },
 

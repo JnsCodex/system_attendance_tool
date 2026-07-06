@@ -43,7 +43,6 @@ const Usuarios = {
       Estado: "Activo", Rol: datos.rol, FechaCreacion: formatearFechaHoraActual().fecha,
     });
 
-    Historial.registrar(quienEjecuta, "Usuarios", "Crear usuario", `Usuario creado: ${datos.usuario}`);
     return { creado: true };
   },
 
@@ -57,14 +56,12 @@ const Usuarios = {
       cambios.Rol = datos.rol;
     }
     actualizarFila(NOMBRES_HOJAS.USUARIOS, fila._fila, cambios);
-    Historial.registrar(quienEjecuta, "Usuarios", "Editar usuario", `Usuario editado: ${datos.usuario}`);
     return { editado: true };
   },
 
   cambiarEstado: function (usuario, activo, quienEjecuta) {
     const fila = this.buscarFila_(usuario);
     actualizarFila(NOMBRES_HOJAS.USUARIOS, fila._fila, { Estado: activo ? "Activo" : "Inactivo" });
-    Historial.registrar(quienEjecuta, "Usuarios", activo ? "Activar usuario" : "Desactivar usuario", usuario);
     return { actualizado: true };
   },
 
@@ -76,7 +73,6 @@ const Usuarios = {
     const sal = Autenticacion.generarSal_();
     const hash = Autenticacion.calcularHash_(passwordNueva, sal);
     actualizarFila(NOMBRES_HOJAS.USUARIOS, fila._fila, { HashPassword: hash, Sal: sal });
-    Historial.registrar(quienEjecuta, "Usuarios", "Restablecer contraseña", usuario);
     return { restablecida: true };
   },
 

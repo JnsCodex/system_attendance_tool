@@ -162,32 +162,6 @@ test("parámetros: guardar, listar y eliminar reglas laborales", () => {
   assert.equal(eliminado.ok, true);
 });
 
-test("historial registra acciones automáticamente y permite filtrar", () => {
-  const { contexto } = crearEntornoFalso();
-  const admin = invocarDoPost(contexto, { accion: "crearPrimerAdministrador", datos: { usuario: "admin", password: "clave_segura_123" } });
-  const token = admin.datos.token;
-
-  invocarDoPost(contexto, { accion: "guardarParametro", token, datos: { clave: "config:nombreHerramienta", valor: "Asistencia" } });
-
-  const historial = invocarDoPost(contexto, { accion: "listarHistorial", token, datos: {} });
-  assert.equal(historial.ok, true);
-  assert.ok(historial.datos.some((h) => h.accion === "Guardar parámetro"));
-  assert.ok(historial.datos.some((h) => h.accion === "Inicio de sesión"));
-});
-
-test("una acción con error queda registrada en Logs", () => {
-  const { contexto } = crearEntornoFalso();
-  const admin = invocarDoPost(contexto, { accion: "crearPrimerAdministrador", datos: { usuario: "admin", password: "clave_segura_123" } });
-  const token = admin.datos.token;
-
-  const fallo = invocarDoPost(contexto, { accion: "editarUsuario", token, datos: { usuario: "no_existe" } });
-  assert.equal(fallo.ok, false);
-
-  const logs = invocarDoPost(contexto, { accion: "listarLogs", token, datos: {} });
-  assert.equal(logs.ok, true);
-  assert.ok(logs.datos.some((l) => l.error === "Usuario no encontrado."));
-});
-
 test("cerrar sesión invalida el token de inmediato", () => {
   const { contexto } = crearEntornoFalso();
   const admin = invocarDoPost(contexto, { accion: "crearPrimerAdministrador", datos: { usuario: "admin", password: "clave_segura_123" } });

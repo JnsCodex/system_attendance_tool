@@ -15,7 +15,6 @@ import "../recursos/scripts/excel/exportador.js";
 import "../recursos/scripts/servicios/procesador.js";
 
 import { ParametrosServicio } from "../servicios/parametrosServicio.js";
-import { HistorialServicio } from "../servicios/historialLogsServicio.js";
 import { AutenticacionServicio } from "../servicios/autenticacionServicio.js";
 import { notificar } from "../componentes/notificaciones.js";
 
@@ -196,8 +195,6 @@ export async function paginaProcesoCalculoHoras(raiz) {
       );
 
       mostrarResultado(resultado);
-      await HistorialServicio.registrar("Cálculo de Horas", "Procesar archivo",
-        `${estado.nombreArchivo}: ${resultado.jornadas.length} jornadas, ${resultado.incidencias.length} incidencias`);
     } catch (error) {
       notificar("Error al procesar: " + error.message, "error");
     } finally {

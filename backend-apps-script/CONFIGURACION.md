@@ -4,17 +4,14 @@
 
 1. Ve a https://sheets.google.com → **Hoja de cálculo en blanco**.
 2. Nómbrala, por ejemplo, "BD Asistencia RR.HH.".
-3. Crea 4 pestañas (hojas) con **estos nombres exactos** (mayúsculas/minúsculas importan):
-   `Usuarios`, `Parametros`, `Historial`, `Logs`.
+3. Crea 2 pestañas (hojas) con **estos nombres exactos** (mayúsculas/minúsculas importan):
+   `Usuarios`, `Parametros`.
 4. En la primera fila de cada una, escribe estos encabezados exactos (una columna por celda):
 
    **Usuarios**: `Usuario` `HashPassword` `Sal` `Nombre` `Correo` `Estado` `Rol` `FechaCreacion`
 
    **Parametros**: `Clave` `Valor` `Descripcion` `FechaActualizacion` `ActualizadoPor`
 
-   **Historial**: `Usuario` `Fecha` `Hora` `Modulo` `Accion` `Descripcion`
-
-   **Logs**: `Fecha` `Hora` `Usuario` `Error` `Archivo` `Descripcion` `StackTrace`
 
 5. Copia el **ID de la hoja** de la URL: `https://docs.google.com/spreadsheets/d/`**`ESTE_ES_EL_ID`**`/edit`.
 
@@ -24,7 +21,7 @@
 2. Borra el contenido del archivo `Codigo.gs` que trae por defecto.
 3. Por cada archivo dentro de la carpeta `backend-apps-script/` de este proyecto
    (`Codigo.gs`, `Utilidades.gs`, `Autenticacion.gs`, `Usuarios.gs`, `Roles.gs`,
-   `Permisos.gs`, `Parametros.gs`, `Historial.gs`, `Logs.gs`):
+   `Permisos.gs`, `Parametros.gs`):
    - Crea un archivo con ese mismo nombre en el editor de Apps Script
      (ícono "+" → Script).
    - Copia y pega el contenido correspondiente.

@@ -50,7 +50,6 @@ function doPost(peticion) {
     const resultado = enrutarAccion(accion, datos, sesion);
     return respuestaOk(resultado);
   } catch (error) {
-    Logs.registrarError(sesion ? sesion.usuario : "anonimo", accion, error);
     return respuestaError(error.message || "Error interno del servidor.");
   }
 }
@@ -115,20 +114,6 @@ function enrutarAccion(accion, datos, sesion) {
     case "eliminarParametro":
       Permisos.exigir(sesion, "parametros", "eliminar");
       return Parametros.eliminar(datos.clave, sesion.usuario);
-
-    // ---- Historial ----
-    case "listarHistorial":
-      Permisos.exigir(sesion, "historial", "ver");
-      return Historial.listar(datos.filtros || {});
-    case "registrarHistorial":
-      // Cualquier usuario autenticado puede dejar constancia de sus propias
-      // acciones (ej. "procesó un archivo de asistencia").
-      return Historial.registrar(sesion.usuario, datos.modulo, datos.accion, datos.descripcion);
-
-    // ---- Logs ----
-    case "listarLogs":
-      Permisos.exigir(sesion, "logs", "ver");
-      return Logs.listar(datos.filtros || {});
 
     default:
       throw new Error("Acción no reconocida: " + accion);

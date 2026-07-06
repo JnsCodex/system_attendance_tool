@@ -46,7 +46,6 @@ const Parametros = {
       });
     }
 
-    Historial.registrar(quienEjecuta, "Parametros", "Guardar parámetro", clave);
     return { guardado: true };
   },
 
@@ -54,7 +53,6 @@ const Parametros = {
     const fila = leerFilasComoObjetos(NOMBRES_HOJAS.PARAMETROS).find((p) => p.Clave === clave);
     if (!fila) throw new Error("El parámetro no existe.");
     eliminarFila(NOMBRES_HOJAS.PARAMETROS, fila._fila);
-    Historial.registrar(quienEjecuta, "Parametros", "Eliminar parámetro", clave);
     return { eliminado: true };
   },
 };

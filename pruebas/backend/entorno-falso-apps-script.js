@@ -91,7 +91,7 @@ function crearEntornoFalso() {
 
   vm.createContext(contexto);
 
-  const archivos = ["Utilidades.gs", "Autenticacion.gs", "Usuarios.gs", "Roles.gs", "Permisos.gs", "Parametros.gs", "Historial.gs", "Logs.gs", "Codigo.gs"];
+  const archivos = ["Utilidades.gs", "Autenticacion.gs", "Usuarios.gs", "Roles.gs", "Permisos.gs", "Parametros.gs", "Codigo.gs"];
   const carpeta = path.join(__dirname, "..", "..", "backend-apps-script");
   for (const archivo of archivos) {
     const codigo = fs.readFileSync(path.join(carpeta, archivo), "utf-8");
@@ -101,9 +101,6 @@ function crearEntornoFalso() {
   // Precrear las hojas vacías (normalmente el usuario las crea a mano en Sheets)
   hojas.Usuarios = crearHojaFalsa("Usuarios", ["Usuario", "HashPassword", "Sal", "Nombre", "Correo", "Estado", "Rol", "FechaCreacion"]);
   hojas.Parametros = crearHojaFalsa("Parametros", ["Clave", "Valor", "Descripcion", "FechaActualizacion", "ActualizadoPor"]);
-  hojas.Historial = crearHojaFalsa("Historial", ["Usuario", "Fecha", "Hora", "Modulo", "Accion", "Descripcion"]);
-  hojas.Logs = crearHojaFalsa("Logs", ["Fecha", "Hora", "Usuario", "Error", "Archivo", "Descripcion", "StackTrace"]);
-
   return { contexto, hojas, cache };
 }
 

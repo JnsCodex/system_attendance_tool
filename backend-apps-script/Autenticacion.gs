@@ -50,8 +50,6 @@ const Autenticacion = {
     const sesion = { token: token, usuario: registro.Usuario, nombre: registro.Nombre, rol: registro.Rol };
     CacheService.getScriptCache().put(token, JSON.stringify(sesion), DURACION_SESION_SEGUNDOS);
 
-    Historial.registrar(registro.Usuario, "Autenticación", "Inicio de sesión", "");
-
     return sesion;
   },
 

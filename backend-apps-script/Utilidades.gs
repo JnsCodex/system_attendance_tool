@@ -3,7 +3,7 @@
  * UTILIDADES.GS
  * ============================================================================
  * Funciones genéricas de acceso a Google Sheets, usadas por todos los demás
- * servicios (Usuarios, Roles, Parametros, Historial, Logs). Es el ÚNICO
+ * servicios (Usuarios, Roles, Parametros). Es el ÚNICO
  * lugar del backend que sabe leer/escribir hojas directamente -- así, si el
  * día de mañana cambia la forma de guardar los datos, solo se toca aquí.
  *
@@ -20,15 +20,11 @@
 const NOMBRES_HOJAS = {
   USUARIOS: "Usuarios",
   PARAMETROS: "Parametros",
-  HISTORIAL: "Historial",
-  LOGS: "Logs",
 };
 
 const ENCABEZADOS_POR_HOJA = {
   Usuarios: ["Usuario", "HashPassword", "Sal", "Nombre", "Correo", "Estado", "Rol", "FechaCreacion"],
   Parametros: ["Clave", "Valor", "Descripcion", "FechaActualizacion", "ActualizadoPor"],
-  Historial: ["Usuario", "Fecha", "Hora", "Modulo", "Accion", "Descripcion"],
-  Logs: ["Fecha", "Hora", "Usuario", "Error", "Archivo", "Descripcion", "StackTrace"],
 };
 
 function obtenerLibro() {
