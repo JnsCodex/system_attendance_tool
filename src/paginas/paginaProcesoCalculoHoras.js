@@ -13,7 +13,6 @@ import "../recursos/scripts/validaciones/validadorDatos.js";
 import "../recursos/scripts/excel/importador.js";
 import "../recursos/scripts/excel/exportador.js";
 import "../recursos/scripts/servicios/procesador.js";
-import ExcelJS from "exceljs";
 
 import { ParametrosServicio } from "../servicios/parametrosServicio.js";
 import { HistorialServicio } from "../servicios/historialLogsServicio.js";
@@ -25,6 +24,14 @@ const CAMPOS_A_MAPEAR = [
   ["departamento", "Departamento"], ["fecha", "Fecha"], ["entrada", "Hora Entrada"], ["salida", "Hora Salida"],
 ];
 const CIRCUNFERENCIA = 2 * Math.PI * 50;
+let excelJsCache = null;
+
+async function obtenerExcelJS() {
+  if (excelJsCache) return excelJsCache;
+  const modulo = await import("exceljs");
+  excelJsCache = modulo.default || modulo;
+  return excelJsCache;
+}
 
 export async function paginaProcesoCalculoHoras(raiz) {
   const estado = {
@@ -97,14 +104,19 @@ export async function paginaProcesoCalculoHoras(raiz) {
   async function manejarSeleccionArchivo(evento) {
     const archivo = evento.target.files[0];
     if (!archivo) return;
-    const buffer = await archivo.arrayBuffer();
-    const workbook = new ExcelJS.Workbook();
-    await workbook.xlsx.load(buffer);
-    estado.worksheet = workbook.worksheets[0];
-    estado.nombreArchivo = archivo.name;
+    try {
+      const ExcelJS = await obtenerExcelJS();
+      const buffer = await archivo.arrayBuffer();
+      const workbook = new ExcelJS.Workbook();
+      await workbook.xlsx.load(buffer);
+      estado.worksheet = workbook.worksheets[0];
+      estado.nombreArchivo = archivo.name;
 
-    const filaDetectada = window.Importador.detectarFilaEncabezado(estado.worksheet);
-    cargarVistaPrevia(filaDetectada);
+      const filaDetectada = window.Importador.detectarFilaEncabezado(estado.worksheet);
+      cargarVistaPrevia(filaDetectada);
+    } catch (error) {
+      notificar("No se pudo abrir el archivo Excel. Verifica el formato e inténtalo de nuevo.", "error");
+    }
   }
 
   function cargarVistaPrevia(filaEncabezado) {
@@ -206,9 +218,14 @@ export async function paginaProcesoCalculoHoras(raiz) {
 
     zona.querySelector("#boton-descargar").addEventListener("click", async () => {
       const sesion = AutenticacionServicio.sesionActual();
-      await window.Exportador.descargarExcelResultado(
-        ExcelJS, resultado, sesion?.usuario, new Date().toISOString(), estado.nombreArchivo, "asistencia_procesada.xlsx"
-      );
+      try {
+        const ExcelJS = await obtenerExcelJS();
+        await window.Exportador.descargarExcelResultado(
+          ExcelJS, resultado, sesion?.usuario, new Date().toISOString(), estado.nombreArchivo, "asistencia_procesada.xlsx"
+        );
+      } catch (error) {
+        notificar("No se pudo generar el archivo de salida. Inténtalo nuevamente.", "error");
+      }
     });
   }
 }
