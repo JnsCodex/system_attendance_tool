@@ -7,7 +7,7 @@
  * ============================================================================
  */
 (function (raiz, fabrica) {
-  if (typeof module === "object" && module.exports) {
+  if (typeof module === "object" && module.exports && typeof require === "function") {
     module.exports = fabrica(require("../nucleo/modelos.js"));
   } else {
     raiz.ValidadorDatos = fabrica(raiz.Modelos);

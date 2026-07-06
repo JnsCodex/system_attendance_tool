@@ -9,7 +9,7 @@
  * ============================================================================
  */
 (function (raiz, fabrica) {
-  if (typeof module === "object" && module.exports) {
+  if (typeof module === "object" && module.exports && typeof require === "function") {
     module.exports = fabrica();
   } else {
     raiz.Exportador = fabrica();

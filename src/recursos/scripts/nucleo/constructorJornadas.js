@@ -14,7 +14,7 @@
  * ============================================================================
  */
 (function (raiz, fabrica) {
-  if (typeof module === "object" && module.exports) {
+  if (typeof module === "object" && module.exports && typeof require === "function") {
     module.exports = fabrica(require("./modelos.js"));
   } else {
     raiz.ConstructorJornadas = fabrica(raiz.Modelos);

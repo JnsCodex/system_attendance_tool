@@ -12,7 +12,7 @@
  * ============================================================================
  */
 (function (raiz, fabrica) {
-  if (typeof module === "object" && module.exports) {
+  if (typeof module === "object" && module.exports && typeof require === "function") {
     module.exports = fabrica(require("../nucleo/constructorJornadas.js"), require("../nucleo/modelos.js"));
   } else {
     raiz.Importador = fabrica(raiz.ConstructorJornadas, raiz.Modelos);
